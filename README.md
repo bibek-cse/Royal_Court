@@ -1,21 +1,76 @@
-# Royal_Court
+<h1 align="center">Katha Court</h1>
 
-Katha Court is a mobile-friendly cartoon player with three original animated shorts, 43 YouTube catalogue entries from four channels and a browser-based dubbing studio.
+<p align="center"><strong>The king makes the rules. Mira gets the last laugh.</strong></p>
 
-## Watch or download
+<p align="center">
+  <a href="https://bibek-cse.github.io/Royal_Court/docs/"><strong>▶ Watch the cartoons</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://www.youtube.com/@animistore"><strong>Subscribe to Animistore on YouTube</strong></a>
+</p>
 
-Tap **The Yawn Tax**, **The Mango Thief** or **The Fastest Boat**. Choose বাংলা, हिन्दी or English to change the voice and on-screen dialogue. The player remembers the language on this device and switches at approximately the same percentage of the story.
+<p align="center">
+  <a href="https://bibek-cse.github.io/Royal_Court/docs/">
+    <img src="docs/yawn.jpg" width="900" alt="The king and Mira face off in the palace. Tap to watch The Yawn Tax.">
+  </a>
+</p>
 
-Playback uses Full HD. Choose **Full HD (1920 × 1080)** or **Mobile (1024 × 576)** before downloading the MP4. All 18 files are in [docs/media](docs/media). They contain H.264 video and AAC audio. The animations feature original dialogue, a crowned Katha Court credit and synthetic voices. Review the [voice model cards](credits/) before commercial use. Some cards list noncommercial training datasets. Commercial rights have not been verified.
+<p align="center"><strong>বাংলা &nbsp; · &nbsp; हिन्दी &nbsp; · &nbsp; English</strong><br>Three original animated comedies with matching voices and captions.</p>
 
-## YouTube catalogue
+## Pick a story
 
-Search by title or channel and filter by language. Each entry opens an embedded YouTube player with an external link in case embedding is restricted. The available language buttons reflect linked editions in the catalogue, including the Hindi and Bengali editions of Ghatkali. The site does not copy, translate or download YouTube videos. Each row of [list.json](docs/list.json) stores a video ID, display title, duration, channel, language and source title.
+Start with a 20-second break. Tap a language below to play the Full HD short, or [open the player](https://bibek-cse.github.io/Royal_Court/docs/) to switch languages as you watch.
 
-## Dub studio
+| Katha Court original | বাংলা | हिन्दी | English |
+| --- | :---: | :---: | :---: |
+| **The Yawn Tax** <br> The king puts a price on yawning. Who will pay first? | [দেখুন](https://bibek-cse.github.io/Royal_Court/docs/media/yawn-bn.mp4) | [देखें](https://bibek-cse.github.io/Royal_Court/docs/media/yawn-hi.mp4) | [Play](https://bibek-cse.github.io/Royal_Court/docs/media/yawn-en.mp4) |
+| **The Mango Thief** <br> A thief leaves a thank-you note. The king knows that handwriting. | [দেখুন](https://bibek-cse.github.io/Royal_Court/docs/media/mango-bn.mp4) | [देखें](https://bibek-cse.github.io/Royal_Court/docs/media/mango-hi.mp4) | [Play](https://bibek-cse.github.io/Royal_Court/docs/media/mango-en.mp4) |
+| **The Fastest Boat** <br> Three minutes across the river. Two hours back. What slows the boat down? | [দেখুন](https://bibek-cse.github.io/Royal_Court/docs/media/river-bn.mp4) | [देखें](https://bibek-cse.github.io/Royal_Court/docs/media/river-hi.mp4) | [Play](https://bibek-cse.github.io/Royal_Court/docs/media/river-en.mp4) |
 
-Supply your own video and a complete translated audio recording, including any music, within two seconds of the video duration. The browser replaces the soundtrack and adds your chosen channel credit. Keep the tab active while it records. MP4 or WebM availability depends on your browser. Use material you have permission to adapt and distribute.
+**Taking a story offline?** Open an original, choose your language, then select **Mobile (1024 × 576)** or **Full HD (1920 × 1080)** and tap **Download MP4**. The player remembers your preferred language on this device.
 
-## Development and hosting
+## Scan to watch on your phone
 
-Run `python3 -m http.server 8080 --directory docs` and open [the local site](http://localhost:8080/). No build step is needed. For GitHub Pages choose **Settings → Pages → Deploy from a branch → main → /docs**.
+<table>
+  <tr>
+    <td align="center"><a href="https://bibek-cse.github.io/Royal_Court/docs/"><img src="assets/watch.png" width="150" alt="QR code for the Katha Court player"><br><strong>Watch Katha Court</strong></a></td>
+    <td align="center"><a href="https://www.youtube.com/@animistore"><img src="assets/animistore.png" width="150" alt="QR code for Animistore on YouTube"><br><strong>@animistore on YouTube</strong></a></td>
+  </tr>
+</table>
+
+Already on your phone? Tap either QR code. On Android, you can also open the player in Chrome and choose **Add to Home screen** from the browser menu.
+
+## More stories from Bengal
+
+[Browse 43 Gopal Bhar videos from four YouTube channels](https://bibek-cse.github.io/Royal_Court/docs/#stories). Search by title or channel, then filter by language. These stories play through YouTube. Language choices depend on the editions available from each publisher. The MP4 downloads above are for Katha Court originals.
+
+## Try your own dub
+
+Open [Katha Court](https://bibek-cse.github.io/Royal_Court/docs/) and tap **Dub studio**. Your files stay on your device.
+
+1. Choose a video you own or have permission to adapt.
+2. Add a translated recording with any music you want to keep. The studio replaces the entire soundtrack, so match the video length within two seconds.
+3. Select the language, enter your channel credit and tap **Export dubbed video**. Keep the tab open until your MP4 or WebM is ready.
+
+<details>
+<summary><strong>For creators and developers</strong></summary>
+
+### Run Royal_Court locally
+
+```bash
+git clone https://github.com/bibek-cse/Royal_Court.git
+cd Royal_Court
+python3 -m http.server 8080 --directory docs
+```
+
+Open [localhost:8080](http://localhost:8080/). No build step is needed.
+
+- The [website source](https://github.com/bibek-cse/Royal_Court/tree/main/docs) includes the player, styles and dubbing studio.
+- The [catalogue](docs/list.json) stores each YouTube video ID, display title, duration, channel, language and original title.
+- The [18 MP4 files](https://github.com/bibek-cse/Royal_Court/tree/main/docs/media) use H.264 video and AAC audio.
+- The shorts use synthetic voices. Some [voice model cards](https://github.com/bibek-cse/Royal_Court/tree/main/credits) list noncommercial training datasets. Commercial rights have not been verified. Check permissions before redistributing or monetizing the recordings.
+
+</details>
+
+---
+
+**Which story made you laugh?** [Visit Animistore on YouTube](https://www.youtube.com/@animistore) and tell us what Mira should solve next.
