@@ -3,9 +3,9 @@ const $=id=>document.getElementById(id)
 const labels={bn:'বাংলা',hi:'हिन्दी',en:'English'}
 const codes={Bengali:'bn',Hindi:'hi',English:'en'}
 const originals=[
- {key:'yawn',name:'The Yawn Tax',summary:'The king fines anyone who yawns. Mira knows exactly who should pay first.'},
+ {key:'yawn',name:'The Yawn Tax',summary:'The king fines anyone who yawns. Queen Mira knows exactly who should pay first.'},
  {key:'mango',name:'The Mango Thief',summary:'A thief leaves a thank-you note. Can the king recognise the handwriting?'},
- {key:'river',name:'The Fastest Boat',summary:'Three minutes across the river. Two hours back. Mira investigates a very thirsty suspect.'}
+ {key:'river',name:'The Fastest Boat',summary:'Three minutes across the river. Two hours back. Queen Mira investigates a very thirsty suspect.'}
 ]
 let current=originals[0],lang='bn',items=[],limit=12,stop
 try{const l=localStorage.getItem('court-audio');if(Object.hasOwn(labels,l))lang=l}catch{}

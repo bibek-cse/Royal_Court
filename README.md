@@ -1,6 +1,6 @@
 <h1 align="center">Katha Court</h1>
 
-<p align="center"><strong>The king makes the rules. Mira gets the last laugh.</strong></p>
+<p align="center"><strong>The king makes the rules. Queen Mira gets the last laugh.</strong></p>
 
 <p align="center">
   <a href="https://bibek-cse.github.io/Royal_Court/docs/"><strong>▶ Watch the cartoons</strong></a>
@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://bibek-cse.github.io/Royal_Court/docs/">
-    <img src="docs/yawn.jpg" width="900" alt="The king and Mira face off in the palace. Tap to watch The Yawn Tax.">
+    <img src="docs/yawn.jpg" width="900" alt="The king and Queen Mira face off in the palace. Tap to watch The Yawn Tax.">
   </a>
 </p>
 
@@ -73,4 +73,4 @@ Open [localhost:8080](http://localhost:8080/). No build step is needed.
 
 ---
 
-**Which story made you laugh?** [Visit Animistore on YouTube](https://www.youtube.com/@animistore) and tell us what Mira should solve next.
+**Which story made you laugh?** [Visit Animistore on YouTube](https://www.youtube.com/@animistore) and tell us what Queen Mira should solve next.
