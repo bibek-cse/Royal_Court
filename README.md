@@ -1,6 +1,6 @@
 <h1 align="center">Katha Court</h1>
 
-<p align="center"><strong>Queen Mira rules Sundarpur. Even the palace jester must answer to the treasurer.</strong></p>
+<p align="center"><strong>Queen Mira rules Sundarpur. Gopal Bhar has a quick answer. Ginni has a better one.</strong></p>
 
 <p align="center">
   <a href="https://bibek-cse.github.io/Royal_Court/docs/"><strong>▶ Watch the cartoons</strong></a>
@@ -10,18 +10,25 @@
 
 <p align="center">
   <a href="https://bibek-cse.github.io/Royal_Court/docs/">
-    <img src="assets/queendom.jpg" width="900" alt="Tara, Captain Nila, Queen Mira, Treasurer Leela and Benu in the royal court.">
+    <img src="docs/poem.jpg" width="900" alt="Malati, Ginni, Queen Mira, Gopal Bhar and the minister in the royal court.">
   </a>
 </p>
 
-<p align="center"><strong>বাংলা &nbsp; · &nbsp; हिन्दी &nbsp; · &nbsp; English</strong><br>Six original animated comedies with matching voices and captions.</p>
+<p align="center"><strong>বাংলা &nbsp; · &nbsp; हिन्दी &nbsp; · &nbsp; English</strong><br>Seven original animated comedies with matching voices and captions.</p>
 
 ## The Queen’s Kingdom
 
-On market day Queen Mira hears cases from across the kingdom. Benu, the court wit, has an opinion on every case. His wife Leela keeps the accounts and occasionally corrects his arithmetic. Tap a language below to play the Full HD short, or [open the player](https://bibek-cse.github.io/Royal_Court/docs/) to switch languages as you watch.
+**Featured · The Price of a Poem**
+
+Malati, the court poet (সভাকবি), wrote two lines. The minister charged for ten. Queen Mira summons Gopal Bhar and his wife Ginni to read the bill aloud.
+
+This original story brings the wit of Bengali folklore to Sundarpur. Look for Gopal’s saffron sash, the roses in Ginni’s hair and the feather on Malati’s ivory sari. In earlier stories, Benu and Leela keep the royal court on its toes.
+
+Tap a language below to play the Full HD short, or [open the player](https://bibek-cse.github.io/Royal_Court/docs/) to switch languages as you watch.
 
 | Katha Court original | বাংলা | हिन्दी | English |
 | --- | :---: | :---: | :---: |
+| **The Price of a Poem** <br> Can Ginni find eight missing lines? | [দেখুন](https://bibek-cse.github.io/Royal_Court/docs/media/poem-bn.mp4) | [देखें](https://bibek-cse.github.io/Royal_Court/docs/media/poem-hi.mp4) | [Play](https://bibek-cse.github.io/Royal_Court/docs/media/poem-en.mp4) |
 | **The Twice-Sold Sari** <br> Tara designed the pattern. Her husband kept the money. Queen Mira has just the reward for him. | [দেখুন](https://bibek-cse.github.io/Royal_Court/docs/media/silk-bn.mp4) | [देखें](https://bibek-cse.github.io/Royal_Court/docs/media/silk-hi.mp4) | [Play](https://bibek-cse.github.io/Royal_Court/docs/media/silk-en.mp4) |
 | **One Fish, Forty Cousins** <br> Captain Nila blames a single hilsa for a sinking ferry. Queen Mira counts the passengers. | [দেখুন](https://bibek-cse.github.io/Royal_Court/docs/media/hilsa-bn.mp4) | [देखें](https://bibek-cse.github.io/Royal_Court/docs/media/hilsa-hi.mp4) | [Play](https://bibek-cse.github.io/Royal_Court/docs/media/hilsa-en.mp4) |
 | **The Tenth Clink** <br> Treasurer Leela hears ten clinks but finds only nine coins. Benu has a very good reason to keep quiet. | [দেখুন](https://bibek-cse.github.io/Royal_Court/docs/media/echo-bn.mp4) | [देखें](https://bibek-cse.github.io/Royal_Court/docs/media/echo-hi.mp4) | [Play](https://bibek-cse.github.io/Royal_Court/docs/media/echo-en.mp4) |
@@ -84,7 +91,7 @@ Open [localhost:8080](http://localhost:8080/). No build step is needed.
 
 - The [website source](https://github.com/bibek-cse/Royal_Court/tree/main/docs) includes the player, styles and dubbing studio.
 - The [catalogue](docs/list.json) stores each YouTube video ID, display title, duration, channel, language and original title.
-- The [36 MP4 files](https://github.com/bibek-cse/Royal_Court/tree/main/docs/media) use H.264 video and AAC audio.
+- The [42 MP4 files](https://github.com/bibek-cse/Royal_Court/tree/main/docs/media) use H.264 video and AAC audio.
 - The shorts use synthetic voices. Some [voice model cards](https://github.com/bibek-cse/Royal_Court/tree/main/credits) list noncommercial training datasets. Commercial rights have not been verified. Check permissions before redistributing or monetizing the recordings.
 
 </details>

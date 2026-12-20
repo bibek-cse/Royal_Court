@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id)
 const labels={bn:'বাংলা',hi:'हिन्दी',en:'English'}
 const codes={Bengali:'bn',Hindi:'hi',English:'en'}
 const originals=[
+ {key:"poem",name:"The Price of a Poem",summary:"Malati wrote two lines. The minister charged for ten. Queen Mira asks Gopal Bhar and Ginni to read the bill."},
  {"key": "silk", "name": "The Twice-Sold Sari", "summary": "Tara designed the pattern. Her husband kept the money. Queen Mira has just the reward for him."},
  {"key": "hilsa", "name": "One Fish, Forty Cousins", "summary": "Captain Nila blames a single hilsa for a sinking ferry. Queen Mira counts the passengers."},
  {"key": "echo", "name": "The Tenth Clink", "summary": "Treasurer Leela hears ten clinks but finds only nine coins. Benu has a very good reason to keep quiet."},
@@ -76,11 +77,11 @@ for(const story of originals){
   $('heading').textContent=story.name
   $('summary').textContent=story.summary
   $('cover').src=story.key+'.jpg'
-  $('series').textContent=originals.indexOf(story)<3?'The Queen’s Kingdom':'Palace archive'
+  $('series').textContent=originals.indexOf(story)<4?'The Queen’s Kingdom':'Palace archive'
   for(const el of document.querySelectorAll('.strip button'))el.setAttribute('aria-current',el===button)
   original(lang)
  }
- $(originals.indexOf(story)<3?'shelf':'archive').append(button)
+ $(originals.indexOf(story)<4?'shelf':'archive').append(button)
 }
 for(const portrait of document.querySelectorAll('#cast [data-story]')){
  portrait.onclick=()=>document.querySelector('[data-episode="'+portrait.dataset.story+'"]').click()

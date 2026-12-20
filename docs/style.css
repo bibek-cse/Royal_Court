@@ -103,3 +103,11 @@ dialog{padding:13px;border-radius:15px}#exports>*{width:100%}#languages button{f
 .portraits b{font:bold clamp(18px,2vw,26px) Georgia}
 .portraits small{margin-top:4px}
 @media(max-width:780px){.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.portraits b,.portraits small{margin-inline:9px}.portraits small{font-size:13px}}
+
+#shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+.duos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.duos button{display:block;text-align:left;overflow:hidden;border-radius:18px;background:#171623;padding:0 0 16px}
+.duos img{display:block;width:100%;height:auto;margin-bottom:12px}
+.duos b,.duos small{display:block;margin:4px 14px}
+.duos b{font:bold clamp(20px,2vw,26px) Georgia;color:var(--gold)}
+@media(max-width:780px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.duos{grid-template-columns:1fr}}
