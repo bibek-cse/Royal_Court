@@ -91,3 +91,15 @@ dialog{padding:13px;border-radius:15px}#exports>*{width:100%}#languages button{f
 #art img{object-fit:contain;background:#23172c}
 #art:after{background:linear-gradient(90deg,#23172c,transparent 22%),linear-gradient(0deg,#23172c,transparent 24%,transparent 76%,#23172c)}
 @media(max-width:780px){#art img{object-fit:contain;object-position:center top}#art:after{background:linear-gradient(0deg,#23172c,transparent 25%)}.intro{padding-top:39vw}}
+#cast{margin:32px 0;scroll-margin-top:20px}
+#cast p{color:var(--muted);margin:4px 0 18px}
+.portraits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.portraits button{display:block;text-align:left;background:#171623;padding:0 0 14px;overflow:hidden;border-radius:18px}
+.portraits span{display:block;width:100%;aspect-ratio:1;background:url(court.png) left top / 200.6% 200.6% no-repeat;margin-bottom:12px}
+.portraits button:nth-child(2) span{background-position:right top}
+.portraits button:nth-child(3) span{background-position:left bottom}
+.portraits button:nth-child(4) span{background-position:right bottom}
+.portraits b,.portraits small{margin:0 13px}
+.portraits b{font:bold clamp(18px,2vw,26px) Georgia}
+.portraits small{margin-top:4px}
+@media(max-width:780px){.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.portraits b,.portraits small{margin-inline:9px}.portraits small{font-size:13px}}

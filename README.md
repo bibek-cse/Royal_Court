@@ -26,6 +26,12 @@ On market day Queen Mira hears cases from across the kingdom. Benu, the court wi
 | **One Fish, Forty Cousins** <br> Captain Nila blames a single hilsa for a sinking ferry. Queen Mira counts the passengers. | [দেখুন](https://bibek-cse.github.io/Royal_Court/docs/media/hilsa-bn.mp4) | [देखें](https://bibek-cse.github.io/Royal_Court/docs/media/hilsa-hi.mp4) | [Play](https://bibek-cse.github.io/Royal_Court/docs/media/hilsa-en.mp4) |
 | **The Tenth Clink** <br> Treasurer Leela hears ten clinks but finds only nine coins. Benu has a very good reason to keep quiet. | [দেখুন](https://bibek-cse.github.io/Royal_Court/docs/media/echo-bn.mp4) | [देखें](https://bibek-cse.github.io/Royal_Court/docs/media/echo-hi.mp4) | [Play](https://bibek-cse.github.io/Royal_Court/docs/media/echo-en.mp4) |
 
+### The women of Sundarpur
+
+[![Character portraits of Queen Mira, Tara, Captain Nila and Leela](docs/court.png)](https://bibek-cse.github.io/Royal_Court/docs/#cast)
+
+[Choose a character to watch her story](https://bibek-cse.github.io/Royal_Court/docs/#cast). Queen Mira hears the cases, Tara designs the silk, Captain Nila runs the ferry and Leela keeps the royal accounts.
+
 ### Palace archive
 
 | Katha Court original | বাংলা | हिन्दी | English |

@@ -63,6 +63,7 @@ $('play').onclick=$('art').onclick=()=>original(lang)
 $('download').onclick=()=>{original(lang,false);$('quality').focus()}
 for(const story of originals){
  const button=document.createElement('button')
+ button.dataset.episode=story.key
  button.innerHTML='<img alt=""><span></span>'
  button.querySelector('img').src=story.key+'.jpg'
  button.querySelector('span').textContent=story.name
@@ -80,6 +81,9 @@ for(const story of originals){
   original(lang)
  }
  $(originals.indexOf(story)<3?'shelf':'archive').append(button)
+}
+for(const portrait of document.querySelectorAll('#cast [data-story]')){
+ portrait.onclick=()=>document.querySelector('[data-episode="'+portrait.dataset.story+'"]').click()
 }
 function youtube(row){
  const [id,name,,ch,l]=row
