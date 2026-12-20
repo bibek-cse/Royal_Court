@@ -1,36 +1,126 @@
+'use strict'
 const $=id=>document.getElementById(id)
-let lang='bn',items=[],limit=12,stop
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
- lang=b.dataset.lang
- document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el===b))
- $('duration').textContent=lang==='en'?'0:16':'0:22'
- $('save').href=lang+'.mp4';$('save').download='Katha-Court-'+lang+'.mp4'
-})
-$('play').onclick=()=>{
- $('title').textContent='The Yawn Tax · '+({bn:'বাংলা',hi:'हिन्दी',en:'English'})[lang]
- $('external').hidden=true
- $('movie').src=lang+'.mp4';$('player').showModal();$('movie').play().catch(()=>{})
+const labels={bn:'বাংলা',hi:'हिन्दी',en:'English'}
+const codes={Bengali:'bn',Hindi:'hi',English:'en'}
+const originals=[
+ {key:'yawn',name:'The Yawn Tax',summary:'The king fines anyone who yawns. Mira knows exactly who should pay first.'},
+ {key:'mango',name:'The Mango Thief',summary:'A thief leaves a thank-you note. Can the king recognise the handwriting?'},
+ {key:'river',name:'The Fastest Boat',summary:'Three minutes across the river. Two hours back. Mira investigates a very thirsty suspect.'}
+]
+let current=originals[0],lang='bn',items=[],limit=12,stop
+try{const l=localStorage.getItem('court-audio');if(Object.hasOwn(labels,l))lang=l}catch{}
+const player=$('player'),screenBox=$('screen')
+function choices(active,available,choose){
+ $('languages').replaceChildren()
+ for(const [code,label] of Object.entries(labels)){
+  const button=document.createElement('button')
+  button.textContent=label
+  button.setAttribute('aria-pressed',active===code)
+  button.disabled=!available.includes(code)
+  if(button.disabled)button.title='No linked edition'
+  button.onclick=()=>{if(code!==active)choose(code)}
+  $('languages').append(button)
+ }
 }
-$('player').onclose=()=>$('movie').pause()
+function modal(title,original){
+ $('title').textContent=title
+ $('exports').hidden=!original
+ $('external').hidden=original
+ screenBox.replaceChildren()
+ if(!player.open)player.showModal()
+}
+function updateDownload(){
+ const quality=$('quality').value
+ const path='media/'+current.key+'-'+lang+quality+'.mp4'
+ $('save').href=path
+ $('save').download='Katha-Court-'+current.key+'-'+lang+(quality?'-1024':'-1080p')+'.mp4'
+ $('save').textContent='Download MP4 · '+labels[lang]
+}
+function original(code,autoplay=true,position=0){
+ lang=code
+ try{localStorage.setItem('court-audio',lang)}catch{}
+ modal(current.name,true)
+ const video=document.createElement('video')
+ video.playsInline=true;video.controls=true;video.preload='metadata'
+ video.poster=current.key+'.jpg'
+ video.src='media/'+current.key+'-'+lang+'.mp4'
+ video.onloadedmetadata=()=>{if(position>0)video.currentTime=position*video.duration}
+ video.onerror=()=>{$('note').textContent='Playback unavailable. Try downloading the MP4.'}
+ screenBox.append(video)
+ $('byline').textContent='Katha Court Original · '+labels[lang]+' · Full HD'
+ $('note').textContent='Choose an audio language to switch the dialogue and captions.'
+ choices(code,Object.keys(labels),next=>original(next,!video.paused,video.currentTime/video.duration||0))
+ updateDownload()
+ if(autoplay)video.play().catch(()=>{})
+}
+$('quality').onchange=updateDownload
+$('dismiss').onclick=()=>player.close()
+player.onclose=()=>screenBox.replaceChildren()
+$('play').onclick=$('art').onclick=()=>original(lang)
+$('download').onclick=()=>{original(lang,false);$('quality').focus()}
+for(const story of originals){
+ const button=document.createElement('button')
+ button.innerHTML='<img alt=""><span></span>'
+ button.querySelector('img').src=story.key+'.jpg'
+ button.querySelector('span').textContent=story.name
+ const sub=document.createElement('small')
+ sub.textContent='3 languages · Full HD'
+ button.querySelector('span').append(sub)
+ button.setAttribute('aria-current',story===current)
+ button.onclick=()=>{
+  current=story
+  $('heading').textContent=story.name
+  $('summary').textContent=story.summary
+  $('cover').src=story.key+'.jpg'
+  for(const el of $('shelf').children)el.setAttribute('aria-current',el===button)
+  original(lang)
+ }
+ $('shelf').append(button)
+}
+function youtube(row){
+ const [id,name,,ch,l]=row
+ const linked=/Ghatkali/i.test(name)?items.filter(r=>/Ghatkali/i.test(r[1])):[row]
+ modal(name,false)
+ const frame=document.createElement('iframe')
+ frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1'
+ frame.title=name;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ screenBox.append(frame)
+ $('byline').textContent=ch+' · '+l+' · YouTube'
+ $('external').href='https://www.youtube.com/watch?v='+encodeURIComponent(id)
+ choices(codes[l],linked.map(r=>codes[r[4]]),next=>youtube(linked.find(r=>codes[r[4]]===next)))
+ $('note').textContent='Only linked editions are selectable. For offline viewing, check the YouTube app.'
+}
 function show(){
- let q=$('q').value.toLowerCase().trim().replace(/[০-৯]/g,d=>d.charCodeAt(0)-2534)
- let results=items.filter(([,name,,ch,l,full])=>(!$('filter').value||$('filter').value===l)&&(!$('channel').value||$('channel').value===ch)&&[name,ch,l,full].join(' ').toLowerCase().includes(q))
- $('count').textContent=results.length+(results.length===1?' video':' videos')+' · '+new Set(results.map(x=>x[3])).size+' channel'+(new Set(results.map(x=>x[3])).size===1?'':'s')
+ const q=$('q').value.toLowerCase().trim().replace(/[০-৯]/g,d=>d.charCodeAt(0)-2534)
+ const results=items.filter(([,name,,ch,l,full])=>(!$('filter').value||$('filter').value===l)&&(!$('channel').value||$('channel').value===ch)&&[name,ch,l,full].join(' ').toLowerCase().includes(q))
+ const channels=new Set(results.map(x=>x[3])).size
+ $('count').textContent=results.length+(results.length===1?' video':' videos')+' · '+channels+(channels===1?' channel':' channels')
  $('grid').replaceChildren()
- for(const [id,name,duration,ch,l] of results.slice(0,limit)){
- let el=document.createElement('a')
- el.href='https://www.youtube.com/watch?v='+encodeURIComponent(id);el.target='_blank';el.rel='noopener';el.className='item'
- el.innerHTML='<div class="poster">YouTube<img loading="lazy" alt=""><span></span></div><b></b><small></small>'
- let img=el.querySelector('img');img.onerror=()=>img.remove();img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'
- el.querySelector('span').textContent=duration;el.querySelector('b').textContent=name
- el.querySelector('small').textContent=l+' · '+ch
- $('grid').append(el)
+ for(const row of results.slice(0,limit)){
+  const [id,name,duration,ch,l]=row
+  const el=document.createElement('button')
+  el.className='item'
+  el.innerHTML='<div class="poster">YouTube<img loading="lazy" alt=""><span></span></div><b></b><small></small>'
+  const img=el.querySelector('img')
+  img.onerror=()=>img.remove()
+  img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'
+  el.querySelector('span').textContent=duration
+  el.querySelector('b').textContent=name
+  el.querySelector('small').textContent=l+' · '+ch
+  el.onclick=()=>youtube(row)
+  $('grid').append(el)
  }
  if(!results.length)$('grid').textContent='No matches. Try changing the language, channel or title.'
  $('more').hidden=limit>=results.length
 }
-$('filter').onchange=$('channel').onchange=$('q').oninput=()=>{limit=12;show()};$('more').onclick=()=>{limit+=12;show()}
-fetch('list.json').then(r=>r.json()).then(x=>{items=x;for(const ch of [...new Set(x.map(v=>v[3]))].sort())$('channel').add(new Option(ch,ch));show()}).catch(()=>$('count').textContent='Catalogue unavailable. Please reload.')
+$('filter').onchange=$('channel').onchange=$('q').oninput=()=>{limit=12;show()}
+$('more').onclick=()=>{limit+=12;show()}
+fetch('list.json').then(r=>r.json()).then(x=>{
+ items=x
+ for(const ch of [...new Set(x.map(v=>v[3]))].sort())$('channel').add(new Option(ch,ch))
+ show()
+}).catch(()=>$('count').textContent='Catalogue unavailable. Please reload.')
 $('edit').onclick=()=>$('studio').showModal()
 $('close').onclick=()=>$('studio').close()
 $('studio').onclose=()=>stop?.()
@@ -56,7 +146,7 @@ $('form').onsubmit=async e=>{
  })))
  if(aborted)return
  if(Math.abs(a.duration-v.duration)>2){msg.textContent='Match the audio and video lengths to within two seconds, then try again.';clean();return}
- const scale=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight))
+ const scale=Math.min(1,1920/Math.max(v.videoWidth,v.videoHeight))
  canvas.width=Math.round(v.videoWidth*scale/2)*2;canvas.height=Math.round(v.videoHeight*scale/2)*2
  const c=canvas.getContext('2d'),stream=canvas.captureStream(24)
  ctx.createMediaElementSource(a).connect(dest);stream.addTrack(dest.stream.getAudioTracks()[0])
