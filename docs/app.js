@@ -3,6 +3,9 @@ const $=id=>document.getElementById(id)
 const labels={bn:'বাংলা',hi:'हिन्दी',en:'English'}
 const codes={Bengali:'bn',Hindi:'hi',English:'en'}
 const originals=[
+ {"key": "silk", "name": "The Twice-Sold Sari", "summary": "Tara designed the pattern. Her husband kept the money. Queen Mira has just the reward for him."},
+ {"key": "hilsa", "name": "One Fish, Forty Cousins", "summary": "Captain Nila blames a single hilsa for a sinking ferry. Queen Mira counts the passengers."},
+ {"key": "echo", "name": "The Tenth Clink", "summary": "Treasurer Leela hears ten clinks but finds only nine coins. Benu has a very good reason to keep quiet."},
  {key:'yawn',name:'The Yawn Tax',summary:'The king fines anyone who yawns. Queen Mira knows exactly who should pay first.'},
  {key:'mango',name:'The Mango Thief',summary:'A thief leaves a thank-you note. Can the king recognise the handwriting?'},
  {key:'river',name:'The Fastest Boat',summary:'Three minutes across the river. Two hours back. Queen Mira investigates a very thirsty suspect.'}
@@ -72,10 +75,11 @@ for(const story of originals){
   $('heading').textContent=story.name
   $('summary').textContent=story.summary
   $('cover').src=story.key+'.jpg'
-  for(const el of $('shelf').children)el.setAttribute('aria-current',el===button)
+  $('series').textContent=originals.indexOf(story)<3?'The Queen’s Kingdom':'Palace archive'
+  for(const el of document.querySelectorAll('.strip button'))el.setAttribute('aria-current',el===button)
   original(lang)
  }
- $('shelf').append(button)
+ $(originals.indexOf(story)<3?'shelf':'archive').append(button)
 }
 function youtube(row){
  const [id,name,,ch,l]=row
